@@ -31,7 +31,9 @@ struct ChessPieceAssetAuditTests {
                 let minimum: CGFloat = kind == .pawn ? 0.80 : 0.86
                 #expect(height >= minimum && height <= 0.96, Comment(rawValue: "\(piece.imageName) visible height is \(height); expected \(minimum)...0.96"))
                 let margins = [bounds.minX, bounds.minY, CGFloat(image.width) - bounds.maxX, CGFloat(image.height) - bounds.maxY]
-                #expect(margins.allSatisfy { $0 > 0 }, Comment(rawValue: "\(piece.imageName) has visible pixels at the canvas edge: \(margins)"))
+                let compactSquareSize: CGFloat = 36
+                let minimumSilhouetteMargin = margins.min().map { $0 / CGFloat(image.width) * compactSquareSize } ?? 0
+                #expect(minimumSilhouetteMargin >= 2, Comment(rawValue: "\(piece.imageName) has \(minimumSilhouetteMargin) points of silhouette clearance at a 36-point square; expected at least 2."))
             }
         }
     }
