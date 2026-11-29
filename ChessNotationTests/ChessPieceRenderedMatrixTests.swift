@@ -31,9 +31,16 @@ final class ChessPieceRenderedMatrixTests: XCTestCase {
         for row in 0..<4 {
             for column in 0..<6 {
                 var contrastingPixels = 0
+                var alteredEdgePixels = 0
                 for y in (row * cell)..<((row + 1) * cell) {
                     for x in (column * cell)..<((column + 1) * cell) {
                         let index = (y * width + x) * 4
+                        let localX = x - column * cell
+                        let localY = y - row * cell
+                        if localX == 0 || localX == cell - 1 || localY == 0 || localY == cell - 1 {
+                            let difference = (0..<3).map { abs(Int(foreground[index + $0]) - Int(backdrop[index + $0])) }.max() ?? 0
+                            if difference > 8 { alteredEdgePixels += 1 }
+                        }
                         let a = luminance(foreground, at: index)
                         let b = luminance(backdrop, at: index)
                         if (max(a, b) + 0.05) / (min(a, b) + 0.05) >= 3 {
@@ -41,6 +48,8 @@ final class ChessPieceRenderedMatrixTests: XCTestCase {
                         }
                     }
                 }
+                XCTAssertEqual(alteredEdgePixels, 0,
+                    "\(theme): cell row \(row), column \(column) has \(alteredEdgePixels) visibly altered edge pixels; inspect effect clipping or bleed")
                 XCTAssertGreaterThan(contrastingPixels, cell * cell / 100,
                     "\(theme): cell row \(row), column \(column) must contain at least 1% pixels with 3:1 contrast against the rendered background")
             }
