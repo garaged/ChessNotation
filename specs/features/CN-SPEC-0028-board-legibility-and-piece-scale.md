@@ -35,7 +35,7 @@ Out of scope:
 - CN-SPEC-0028-FR005: Production chess-piece assets must retain true transparency and must not include opaque rectangular backgrounds, text, logos, watermarks, or decorative board imagery.
 - CN-SPEC-0028-FR006: On an iPhone board, each kind's visible alpha bounds must occupy a consistent optical footprint: pawn at least 80% of square height; knight, bishop, rook, queen, and king at least 86%; no kind may exceed 96% after its presentation inset.
 - CN-SPEC-0028-FR007: The presentation frame for every piece kind must use a shared size policy rather than the existing per-view hard-coded 0.82, 0.74, 0.88, 0.90, 0.92, and 0.94 multipliers.
-- CN-SPEC-0028-FR008: The piece-size policy must leave a minimum 2-point visual clearance to every square edge at the smallest supported board square, without clipping a shadow, contour, coordinate label, selected-state overlay, or move arrow.
+- CN-SPEC-0028-FR008: At a 36-point compact board square, the visible artwork silhouette (alpha above 12/255) must leave at least 2 points to each square edge. The contour and soft shadow may extend into that margin; they must not make adjacent pieces, coordinates, selected states, or arrows ambiguous or be visibly clipped, as verified on rendered devices.
 - CN-SPEC-0028-FR009: Main-game boards must prioritize board width on compact iPhone layouts; when evaluation is shown, it may compress or relocate its bar only if the board remains square, centered, and the board-size policy is satisfied.
 - CN-SPEC-0028-FR010: Coordinates, move arrows, source/selection overlays, friendly/enemy indicators, masked-position markers, and evaluation labels must have a documented contrast treatment that remains identifiable over either square color and either piece side.
 - CN-SPEC-0028-FR011: Existing `ChessVisualTheme` persisted values, user-visible theme choices, board orientation, coordinates setting, evaluation setting, accessibility labels, and accessibility identifiers must remain compatible.
@@ -81,3 +81,5 @@ Out of scope:
 ## Revision Notes
 
 - 2026-10-10: Initial proposed contract derived from the current main-board audit. It replaces subjective visual approval with measurable contrast, asset, scale, and rendered-device gates.
+
+- 2026-11-29: Clarified compact clearance: preserve the 2-point silhouette margin while allowing contour and shadow into that margin, subject to rendered-device acceptance.
